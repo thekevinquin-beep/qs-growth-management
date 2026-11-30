@@ -54,6 +54,8 @@ h.addEventListener('mouseleave',function(){sub(false);h.classList.remove('shut')
 h.addEventListener('focusout',function(ev){if(!h.contains(ev.relatedTarget)){sub(false);h.classList.remove('shut')}});
 h.addEventListener('keydown',function(ev){if(ev.key==='Escape')sub(false)});
 document.addEventListener('click',function(ev){if(!h.contains(ev.target)){sub(false);h.classList.remove('shut')}});
+var bar=document.querySelector('.callbar'),forms=[].slice.call(document.querySelectorAll('.lead-card')),near=[];
+if(forms.length&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(list){list.forEach(function(x){near[forms.indexOf(x.target)]=x.intersectionRatio>0.35});bar.classList.toggle('away',near.indexOf(true)>-1)},{threshold:[0,0.35,0.7]});forms.forEach(function(f){io.observe(f)})}
 </script>
 </body>
 </html>

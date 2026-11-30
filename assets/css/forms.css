@@ -74,7 +74,7 @@
 .step{border:0;min-width:0}.step+.step{margin-top:26px}
 .step legend{font:700 1.45rem/1.25 var(--display);font-stretch:112%;margin-bottom:18px;float:left;width:100%}
 .step legend:focus{outline:none}.step legend~*{clear:both}
-.step:not([hidden]){animation:stepin .3s ease-out}
+.lead.moved .step:not([hidden]){animation:stepin .3s ease-out}
 @keyframes stepin{from{transform:translateX(18px)}to{transform:none}}
 .choices{display:grid;gap:10px}
 .choice{position:relative;display:block;cursor:pointer}
@@ -90,6 +90,6 @@
 .back{background:none;border:0;font:700 1rem var(--body);color:var(--navy);text-decoration:underline;min-height:48px;padding:0 6px;cursor:pointer}
 .controls .back,.lead .controls .back{flex:none;width:auto;margin:0}
 .stop h3{margin-bottom:12px}.page-head .lead-card .stop p,.stop p{color:var(--dim);margin-bottom:22px}.stop .actions{align-items:center}
-@media (prefers-reduced-motion:reduce){.step:not([hidden]){animation:none}}
+@media (prefers-reduced-motion:reduce){.lead.moved .step:not([hidden]){animation:none}}
 
 .cal{width:100%;height:720px;border:0;background:#fff}

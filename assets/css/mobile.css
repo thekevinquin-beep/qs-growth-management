@@ -1,4 +1,7 @@
 
+.home-form{display:none}
+.fold{all:unset;display:block;width:100%}
+.fold:focus-visible{outline:3px solid var(--light);outline-offset:4px}
 /* the photo keeps its shape at every size */
 .founder img{height:auto}
 @media (max-width:620px){
@@ -9,19 +12,52 @@
   .actions{gap:10px}
   .actions .btn{flex:1 1 auto;justify-content:center;padding:13px 14px;gap:8px}
 
-  /* Home hero: headline, then the building, then the detail */
-  .hero{padding:24px 0 0}
-  .hero .grid{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-bottom:32px}
-  .hero .grid>div:first-child{display:contents}
-  .hero h1{order:1;font-size:.88rem;margin-bottom:10px}
-  .hero .display{order:2;margin-bottom:20px}
-  .hero .model{order:3}
-  .hero p.sub{order:4;font-size:1.05rem;margin:28px 0 18px}
-  .hero .actions{order:5}
-  .lenses button{padding:13px 4px;font-size:.95rem}
-  .lensline{min-height:96px;padding:12px 16px 14px;font-size:.95rem}
+  /* Slimmer header and bottom bar */
+  .top .in{min-height:56px}.brand img{height:32px}.brand{font-size:.9rem}.menu{padding:8px 14px;min-height:44px}
+  [id]{scroll-margin-top:64px}
+  body{padding-bottom:48px}
+  .callbar a{padding:0;min-height:46px;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+  .callbar{transition:transform .25s}.callbar.away{transform:translateY(110%)}
 
-  .panel{padding:28px 18px}.panel h3{font-size:1.6rem;margin-bottom:12px}.panel li{padding:11px 0;font-size:1rem}
+  /* Home hero: headline, a smaller drawing, then the form, all near the first screen */
+  .hero{padding:14px 0 0}
+  .hero .grid{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-bottom:24px}
+  .hero .grid>div:first-child{display:contents}
+  .hero h1{order:1;font-size:.8rem;margin-bottom:6px}
+  .hero .display{order:2;font-size:clamp(1.5rem,7vw,1.9rem);margin-bottom:12px}
+  .hero .model{order:3;box-shadow:6px 6px 0 var(--brick)}
+  .model svg{width:auto;max-width:100%;height:150px;margin:0 auto}
+  .lenses button{padding:0 4px;min-height:44px;font-size:.88rem}
+  .lensline{display:none}
+  /* the drawing is small here, so its labels are drawn larger to stay readable */
+  .model .gain text{font-size:64px}.model .gain .made{font-size:36px}
+  .model .example{font-size:30px}
+  .model .chip{transform:scale(1.55)}
+  .model[data-lens="value"] .moon{opacity:0}
+  .home-form{display:block;order:4;margin-top:18px}
+  .hero p.sub{order:5;font-size:1rem;margin:22px 0 0}
+  .hero .actions{display:none}
+
+  /* The form, compact */
+  .home-form .lead-card{padding:14px 14px 16px;box-shadow:6px 6px 0 var(--brick)}
+  .home-form .lead-card h2{font-size:1.1rem;margin-bottom:10px}
+  .home-form .hint{display:none}
+  .progress{margin-bottom:12px}.progress p{font-size:.8rem;margin-bottom:5px}.bar{height:4px}
+  .step[data-step=type] .choices{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .choice span{overflow-wrap:anywhere}
+  .home-form .step legend{font-size:1.05rem;margin-bottom:10px}
+  .home-form .choice span{min-height:48px;height:100%;padding:6px 10px;gap:8px;font-size:.92rem;line-height:1.2}
+  .home-form .choice span::before{width:14px;height:14px}
+  .controls{margin-top:12px}.home-form .controls .btn{padding:10px}
+
+  /* Approach: three short rows that open on tap */
+  #approach{padding-top:28px!important}#approach .intro{margin-bottom:16px}#approach .intro p{display:none}
+  .panel{padding:0 18px}.panel h3{font-size:1.3rem;margin:0}
+  .panel .fold{display:flex;align-items:center;justify-content:space-between;min-height:56px;cursor:pointer}
+  .panel .fold::after{content:'\2212';font:400 1.5rem var(--body)}
+  .panel.shut .fold::after{content:'+'}
+  .panel.shut ul{display:none}
+  .panel ul{padding-bottom:12px}.panel li{padding:9px 0;font-size:.98rem}
 
   .deals{gap:14px}.deal .pic{aspect-ratio:16/10}
   .deal .cap{padding:16px 18px 18px}.deal .fig,.deal.big .fig{font-size:1.65rem}.deal h3{margin:6px 0 4px;font-size:1.1rem}
@@ -92,3 +128,4 @@
   footer nav{display:flex;flex-direction:column;gap:0}
   .foot-areas strong{display:flex;align-items:center;min-height:44px}
 }
+@media (max-width:360px){.step[data-step=type] .choices{grid-template-columns:minmax(0,1fr)}.step legend{min-width:0}}
