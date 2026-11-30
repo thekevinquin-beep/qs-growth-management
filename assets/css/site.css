@@ -256,7 +256,7 @@ footer a,.close a:not(.phone):not(.btn){display:inline-flex;align-items:center;m
 .lead-card{background:#fff;color:var(--ink);padding:clamp(24px,3vw,40px);box-shadow:14px 14px 0 var(--brick)}
 .lead-card h2{font-size:clamp(1.5rem,2.4vw,2rem)}
 .lead-card .hint{color:var(--dim);margin:10px 0 22px;font-size:1rem}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .f{display:flex;flex-direction:column;gap:6px;min-width:0}.f.wide{grid-column:1/-1}
 .f span{font-weight:700;font-size:.95rem}
 .f input,.f select,.f textarea{width:100%;min-height:48px;padding:11px 12px;font:400 1rem var(--body);color:var(--ink);background:#fff;border:1.5px solid #8A97A8;border-radius:0}
