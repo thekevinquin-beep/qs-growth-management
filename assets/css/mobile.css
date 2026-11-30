@@ -1,4 +1,11 @@
 
+/* Orange buttons with navy text, so the label stays easy to read */
+.btn:not(.line),.close .btn:not(.line),.callbar a+a{background:#F58220;border-color:#F58220;color:#0B1F3A}
+.btn:not(.line):hover,.close .btn:not(.line):hover{background:#FF9A45;border-color:#FF9A45;color:#0B1F3A}
+/* Menu: three lines and the word */
+.menu{align-items:center;gap:10px;background:transparent;color:var(--navy);padding:10px 4px;min-height:44px}
+.bars{display:block;width:22px;height:2px;background:currentColor;box-shadow:0 -7px 0 currentColor,0 7px 0 currentColor}
+@media (max-width:1160px){.menu{display:inline-flex}}
 .home-form{display:none}
 .fold{all:unset;display:block;width:100%}
 .fold:focus-visible{outline:3px solid var(--light);outline-offset:4px}
@@ -129,3 +136,19 @@
   .foot-areas strong{display:flex;align-items:center;min-height:44px}
 }
 @media (max-width:360px){.step[data-step=type] .choices{grid-template-columns:minmax(0,1fr)}.step legend{min-width:0}}
+
+/* Phone home page: one clear button, the form opens from it; calmer drawing and no offset shadows */
+@media (max-width:620px){
+  .menu{padding:8px 2px}
+  .model,.hero .model,.lead-card,.home-form .lead-card,.empty{box-shadow:none}
+  .model .chip{display:none}
+  .model svg{height:180px}
+  .hero .display{margin-bottom:18px}
+  .home-form{margin-top:16px;scroll-margin-top:68px}
+  .home-form.ready .open-quote{display:flex;width:100%;justify-content:center;min-height:52px;font-family:var(--body);font-size:1.08rem;cursor:pointer}
+  .home-form.ready .lead-card{display:none}
+  .home-form.ready.open .open-quote{display:none}
+  .home-form.ready.open .lead-card{display:block}
+}
+.home-form .open-quote{display:none}
+@media (max-width:620px){.home-form.ready:not(.open) .open-quote{display:flex}}
