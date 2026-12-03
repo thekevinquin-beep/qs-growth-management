@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=5ffeb458">
+<link rel="stylesheet" href="/assets/css/site.css?v=bdee708a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://qsgrowth.co/#business", "name": "QS Growth Management", "url": "https://qsgrowth.co/", "logo": "https://qsgrowth.co/assets/images/logo.png", "image": "https://qsgrowth.co/assets/images/logo.png", "telephone": "+15484687198", "email": "kevin@qsgrowth.co", "description": "Property management in London, Ontario for houses, duplexes to fourplexes and apartment buildings. Leasing, rent, repairs, renovations and reporting. Request a quote.", "address": {"@type": "PostalAddress", "addressLocality": "London", "addressRegion": "ON", "addressCountry": "CA"}, "areaServed": [{"@type": "Place", "name": "London, Ontario"}, {"@type": "Place", "name": "Byron, Ontario"}, {"@type": "Place", "name": "Lambeth, Ontario"}, {"@type": "Place", "name": "Komoka, Ontario"}, {"@type": "Place", "name": "Kilworth, Ontario"}, {"@type": "Place", "name": "Ilderton, Ontario"}, {"@type": "Place", "name": "St. Thomas, Ontario"}, {"@type": "Place", "name": "Dorchester, Ontario"}, {"@type": "Place", "name": "Delaware, Ontario"}, {"@type": "Place", "name": "Medway, Ontario"}, {"@type": "Place", "name": "Middlesex Centre, Ontario"}], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Property management services", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Tenant placement", "url": "https://qsgrowth.co/services/#tenant-placement"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Rent collection", "url": "https://qsgrowth.co/services/#rent-collection"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Repairs and renovations", "url": "https://qsgrowth.co/services/#maintenance"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Tenant management", "url": "https://qsgrowth.co/services/#tenant-management"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Owner reporting", "url": "https://qsgrowth.co/services/#owner-reporting"}}]}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "00:00", "closes": "23:59"}], "founder": {"@type": "Person", "name": "Kevin Quintero-Saakan"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "QS Growth Management", "alternateName": ["QS Growth", "qsgrowth.co"], "url": "https://qsgrowth.co/", "publisher": {"@id": "https://qsgrowth.co/#business"}}</script>
 </head>
@@ -149,7 +149,20 @@ function lay(){folds.forEach(function(b,i){b.disabled=!small.matches;fold(b,!sma
 folds.forEach(function(b){b.addEventListener('click',function(){fold(b,b.getAttribute('aria-expanded')!=='true')})});
 small.addEventListener('change',lay);lay();
 var hf=document.querySelector('.home-form'),oq=hf.querySelector('.open-quote');hf.classList.add('ready');
-oq.addEventListener('click',function(){hf.classList.add('open');oq.setAttribute('aria-expanded','true');var l=hf.querySelector('.step:not([hidden]) legend');if(l)l.focus({preventScroll:true});hf.scrollIntoView()});
+oq.addEventListener('click',function(){if(small.matches)return;hf.classList.add('open');oq.setAttribute('aria-expanded','true');var l=hf.querySelector('.step:not([hidden]) legend');if(l)l.focus({preventScroll:true});hf.scrollIntoView()});
+
+(function(){var card=document.querySelector('.lead-card');if(!card)return;
+var small=matchMedia('(max-width:620px)'),slot=document.createComment('form'),shade=document.createElement('div'),x=document.createElement('button'),home=card.closest('.home-form'),trigger,last,on=false;
+card.parentNode.insertBefore(slot,card);shade.className='qshade';x.type='button';x.className='qclose';x.setAttribute('aria-label','Close the form');x.innerHTML='&times;';
+if(home)trigger=home.querySelector('.open-quote');else{trigger=document.createElement('button');trigger.type='button';trigger.className='btn qtrigger';trigger.textContent='Get a management quote';var h=slot.parentNode.querySelector('h1');if(h)h.parentNode.insertBefore(trigger,h.nextSibling);else slot.parentNode.insertBefore(trigger,slot)}
+function open(){if(!small.matches)return;last=document.activeElement;on=true;card.classList.add('on');shade.classList.add('on');document.documentElement.classList.add('qlock');setTimeout(function(){x.focus({preventScroll:true})},60)}
+function close(){if(!on)return;on=false;card.classList.remove('on');shade.classList.remove('on');document.documentElement.classList.remove('qlock');if(last&&last.focus)last.focus({preventScroll:true})}
+function place(){if(small.matches){document.body.appendChild(shade);document.body.appendChild(card);card.insertBefore(x,card.firstChild);card.classList.add('qdrawer');card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-label','Get a management quote')}
+else{close();slot.parentNode.insertBefore(card,slot.nextSibling);card.classList.remove('qdrawer');card.removeAttribute('role');card.removeAttribute('aria-modal');card.removeAttribute('aria-label');if(x.parentNode)card.removeChild(x);if(shade.parentNode)document.body.removeChild(shade)}}
+trigger.addEventListener('click',open);x.addEventListener('click',close);shade.addEventListener('click',close);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close()});
+document.addEventListener('click',function(ev){var a=ev.target.closest('a[href="#owner-form"]');if(a&&small.matches){ev.preventDefault();open()}});
+small.addEventListener('change',place);place();if(location.hash==='#owner-form')open()})();
 </script>
 </body>
 </html>

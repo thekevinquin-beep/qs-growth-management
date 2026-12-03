@@ -836,11 +836,18 @@ h2{font-size:1.7rem;line-height:1.15}
 .hero .hero-pic{order:5!important}
 .hero .home-form{order:4!important;margin:0 18px 22px!important}
 .hero p.thesis{margin-bottom:20px!important}
-.hero .chain-bar{order:7!important;padding-top:18px}
-.hero .chain{gap:8px}
-.hero .chain li{padding:10px 12px;border-radius:8px;border-color:rgba(255,255,255,.16)}
-.hero .chain b,.hero .chain .c6 b{font-size:1rem}
-.hero .chain span{font-size:.8rem;line-height:1.35;margin-top:2px;display:block}
+.hero .grid{padding-bottom:0!important}
+.hero .hero-pic{aspect-ratio:auto!important;height:430px!important;background:#07162B}
+.hero .hero-pic .layer{bottom:auto;height:300px}
+.hero .hero-pic img{object-position:72% 50%!important}
+.hero .hero-pic::after{background:linear-gradient(180deg,#0B2342 0,rgba(11,35,66,0) 52px,rgba(7,22,43,0) 165px,rgba(7,22,43,.72) 235px,#07162B 300px)!important}
+.hero-pic figcaption{top:10px;bottom:auto!important}
+.hero .chain-bar{order:7!important;background:none!important;margin-top:-222px;padding:0 0 18px;position:relative;z-index:2}
+.hero .chain{gap:0 20px;grid-template-columns:1fr 1fr}
+.hero .chain li{padding:10px 0 9px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;border-top:1px solid rgba(255,255,255,.28)!important;text-shadow:0 1px 8px rgba(4,12,26,.8)}
+.hero .chain li::before,.hero .chain li::after{display:none!important}
+.hero .chain b,.hero .chain .c6 b{font-size:.98rem;color:#fff!important;min-height:0}
+.hero .chain span{font-size:.76rem;line-height:1.35;margin-top:2px;display:block;color:rgba(255,255,255,.76)!important}
 .step[data-step=type] .choices{grid-template-columns:minmax(0,1fr)}
 .choice span{overflow-wrap:normal;justify-content:flex-start;text-align:left;min-height:52px;padding:12px 16px;border-radius:10px}
 .home-form .choice span{min-height:52px;padding:12px 16px}
@@ -876,3 +883,32 @@ h2{font-size:1.7rem;line-height:1.15}
 .callbar a{font-weight:600;min-height:50px}
 footer nav a{display:flex;align-items:center;min-height:40px}
 }
+.qtrigger,.qclose,.qshade{display:none}
+@media (max-width:620px){
+.qtrigger{display:flex;width:100%;justify-content:center;min-height:52px;font-size:1.05rem!important;cursor:pointer;margin:16px 0 4px}
+.crumbs~.with-form .qtrigger,.page-head .with-form .qtrigger{order:1}
+.home-form .open-quote{margin:0}
+html.qlock,html.qlock body{overflow:hidden}
+.qshade{display:block;position:fixed;inset:0;background:rgba(4,12,26,.6);z-index:90;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.qshade.on{opacity:1;visibility:visible}
+body>.lead-card.qdrawer{position:fixed;top:0;bottom:0;right:0;width:min(100% - 22px,420px);z-index:91;margin:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;border-radius:16px 0 0 16px!important;background:#fff;color:var(--ink);transform:translateX(105%);visibility:hidden;transition:transform .32s cubic-bezier(.3,.7,.2,1),visibility .32s}
+body>.lead-card.qdrawer.on{transform:none;visibility:visible;box-shadow:-20px 0 40px -12px rgba(4,12,26,.45)!important}
+.qdrawer .qclose{display:flex;align-items:center;justify-content:center;position:absolute;top:6px;right:8px;width:44px;height:44px;border:0;background:none;font:400 1.7rem/1 var(--body);color:var(--navy);cursor:pointer}
+.qdrawer h2{font-size:1.15rem!important;margin:6px 44px 12px 0;line-height:1.25}
+.qdrawer .hint{display:none}
+.qdrawer .progress{margin-bottom:12px}.qdrawer .progress p{font-size:.8rem;margin-bottom:6px}.qdrawer .bar{height:4px}
+.qdrawer .step legend{font-size:1.08rem;margin-bottom:10px}
+.qdrawer .note-q{font-size:.85rem}
+.qdrawer .choices{grid-template-columns:minmax(0,1fr)!important;gap:7px}
+.qdrawer .choice span{min-height:46px;padding:8px 12px;gap:10px;font-size:.95rem;line-height:1.25;border-radius:10px;justify-content:flex-start;text-align:left}
+.qdrawer .choice span::before{width:15px;height:15px}
+.qdrawer .fields{gap:8px}
+.qdrawer .f{gap:3px}.qdrawer .f span{font-size:.82rem}
+.qdrawer .f input,.qdrawer .f select{min-height:42px;padding:8px 10px;font-size:16px;border-radius:8px}
+.qdrawer .f textarea{min-height:52px;height:52px;padding:8px 10px;font-size:16px;border-radius:8px}
+.qdrawer .controls{margin-top:12px;gap:10px}
+.qdrawer .controls .btn{min-height:48px;padding:0 12px}
+.qdrawer .privacy{font-size:.75rem;margin-top:8px}
+.qdrawer .error{font-size:.85rem;margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){body>.lead-card.qdrawer,.qshade{transition:none}}

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css?v=5ffeb458">
+<link rel="stylesheet" href="/assets/css/site.css?v=bdee708a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "serviceType": "Tenant management", "url": "https://qsgrowth.co/services/tenant-management/", "areaServed": "London, Ontario", "provider": {"@type": "ProfessionalService", "@id": "https://qsgrowth.co/#business", "name": "QS Growth Management", "telephone": "+15484687198", "url": "https://qsgrowth.co/"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://qsgrowth.co/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://qsgrowth.co/services/"}, {"@type": "ListItem", "position": 3, "name": "Tenant management", "item": "https://qsgrowth.co/services/tenant-management/"}]}</script>
 </head>
@@ -127,6 +127,19 @@ fetch(f.dataset.backup,{method:'POST',mode:'no-cors',body:fd}).catch(function(){
 main.then(function(r){if(!r.ok)throw 0;var d=card.querySelector('.done');f.hidden=true;d.hidden=false;d.focus()})
 .catch(function(){send.disabled=false;send.textContent='Request a management quote';err.hidden=false;
 err.innerHTML='Your details did not send. Please try again, or email <a href="mailto:kevin@qsgrowth.co">kevin@qsgrowth.co</a>.'})})});
+
+(function(){var card=document.querySelector('.lead-card');if(!card)return;
+var small=matchMedia('(max-width:620px)'),slot=document.createComment('form'),shade=document.createElement('div'),x=document.createElement('button'),home=card.closest('.home-form'),trigger,last,on=false;
+card.parentNode.insertBefore(slot,card);shade.className='qshade';x.type='button';x.className='qclose';x.setAttribute('aria-label','Close the form');x.innerHTML='&times;';
+if(home)trigger=home.querySelector('.open-quote');else{trigger=document.createElement('button');trigger.type='button';trigger.className='btn qtrigger';trigger.textContent='Get a management quote';var h=slot.parentNode.querySelector('h1');if(h)h.parentNode.insertBefore(trigger,h.nextSibling);else slot.parentNode.insertBefore(trigger,slot)}
+function open(){if(!small.matches)return;last=document.activeElement;on=true;card.classList.add('on');shade.classList.add('on');document.documentElement.classList.add('qlock');setTimeout(function(){x.focus({preventScroll:true})},60)}
+function close(){if(!on)return;on=false;card.classList.remove('on');shade.classList.remove('on');document.documentElement.classList.remove('qlock');if(last&&last.focus)last.focus({preventScroll:true})}
+function place(){if(small.matches){document.body.appendChild(shade);document.body.appendChild(card);card.insertBefore(x,card.firstChild);card.classList.add('qdrawer');card.setAttribute('role','dialog');card.setAttribute('aria-modal','true');card.setAttribute('aria-label','Get a management quote')}
+else{close();slot.parentNode.insertBefore(card,slot.nextSibling);card.classList.remove('qdrawer');card.removeAttribute('role');card.removeAttribute('aria-modal');card.removeAttribute('aria-label');if(x.parentNode)card.removeChild(x);if(shade.parentNode)document.body.removeChild(shade)}}
+trigger.addEventListener('click',open);x.addEventListener('click',close);shade.addEventListener('click',close);
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')close()});
+document.addEventListener('click',function(ev){var a=ev.target.closest('a[href="#owner-form"]');if(a&&small.matches){ev.preventDefault();open()}});
+small.addEventListener('change',place);place();if(location.hash==='#owner-form')open()})();
 </script>
 </body>
 </html>
