@@ -912,3 +912,14 @@ body>.lead-card.qdrawer.on{transform:none;visibility:visible;box-shadow:-20px 0 
 .qdrawer .error{font-size:.85rem;margin-top:8px}
 }
 @media (prefers-reduced-motion:reduce){body>.lead-card.qdrawer,.qshade{transition:none}}
+footer .socials{display:flex;gap:6px;margin-top:6px}
+footer a.soc{display:inline-flex;width:44px;height:44px;justify-content:center;align-items:center;border:1px solid rgba(169,189,219,.35);border-radius:50%;color:#fff}
+footer a.soc:hover,footer a.soc:focus-visible{background:rgba(255,255,255,.12)}
+footer a.greviews{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:600}
+footer .greviews .stars{color:#F4B400;letter-spacing:1px}
+header .top-soc{display:flex;gap:0;margin:0 2px}
+header .top-soc a.soc{display:inline-flex;width:30px;height:30px;justify-content:center;align-items:center;border-radius:50%;color:#0D2A4F}
+header .top-soc a.soc:hover,header .top-soc a.soc:focus-visible{background:rgba(13,42,79,.08)}
+header .top-soc svg{width:16px;height:16px}
+@media (max-width:1239px){header .top-soc{display:none}}
+@media (min-width:1240px) and (max-width:1439px){header .nav{gap:6px}header.top .in{gap:14px}}
