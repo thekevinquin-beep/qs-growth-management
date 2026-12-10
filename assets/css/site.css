@@ -829,6 +829,8 @@ h1,h2,h3,.display{font-family:var(--display);letter-spacing:-.022em!important}
 .who .trio article{border-top:0;padding-top:0}
 .who .who-pic{aspect-ratio:10/7;margin:0 0 20px}
 @media (max-width:620px){.who .who-pic{margin:0 0 14px}.who .trio{margin-top:22px}}
+.top .brand{flex-shrink:0}
+@media (min-width:1240px) and (max-width:1359px){.top .top-soc{display:none}}
 @media (max-width:620px){
 .block{padding:52px 0}
 h2{font-size:1.7rem;line-height:1.15}
